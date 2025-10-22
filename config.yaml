@@ -1,0 +1,60 @@
+general:
+  project_name: "azure-to-aws-migration"
+  environment: "test"
+  tags:
+    Owner: "database-team"
+    CostCenter: "infrastructure"
+
+networking:
+  vpc_id: "vpc-081964922b65d8fab"
+  subnet_ids:
+    - "subnet-078b0e36984ad5d15"
+    - "subnet-06ae04588f86bf4bf"
+  security_group_ids:
+    - "sg-0ccd4a9ac18fe1a44"
+
+vpn:
+  enable_vpn: true
+  azure_vpn_public_ip: "20.3.24.164"
+  customer_gateway_bgp_asn: 65000
+  azure_network_cidr: "10.2.0.0/16"
+
+replication:
+  instance_class: "dms.t3.large"
+  allocated_storage: 200
+  engine_version: "3.5.3"
+  multi_az: false
+  publicly_accessible: true
+  apply_immediately: true
+  auto_minor_version_upgrade: true
+  availability_zone: "us-east-1a"
+
+source_rds:
+  engine_name: "mysql"
+  server_name: "mysql3.mysql.database.azure.com"
+  port: 3306
+  database_name: "enterprise_data"
+  username: "dbadmin"
+  password: "Databse@2025"
+  ssl_mode: "none"
+  extra_connection_attributes: ""
+
+target_rds:
+  engine_name: "mysql"
+  server_name: "database-1.c658oeeoq7hy.us-east-1.rds.amazonaws.com"
+  port: 3306
+  database_name: ""
+  username: "admin"
+  password: "migration123"
+  ssl_mode: "none"
+  extra_connection_attributes: ""
+
+migration:
+  migration_type: "full-load"
+  schema_name: "enterprise_data"
+  table_name: "%"
+  target_table_prep_mode: "DROP_AND_CREATE"
+  start_immediately: true
+  max_full_load_sub_tasks: 8
+  commit_rate: 5000
+  enable_logging: true
